@@ -10,6 +10,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Organize files
+        run: |
+          set -e
+          J=app/src/main/java/ru/schoolwidget
+          R=app/src/main/res
+          mkdir -p $J/core $R/layout $R/drawable $R/xml $R/values
+          cp Draw.java MainActivity.java Palette.java ReminderReceiver.java ReminderScheduler.java Renderer.java WidgetProvider.java $J/
+          cp "$(ls Store*.java | head -n1)" $J/Store.java
+          cp Config.java Fmt.java Lesson.java Reminders.java State.java Subjects.java $J/core/
+          cp "$(ls Engine*.java | head -n1)" $J/core/Engine.java
+          cp widget.xml $R/layout/
+          cp ic_launcher.xml ic_notification.xml preview_bg.xml preview_panel.xml preview_tile.xml $R/drawable/
+          cp widget_info.xml $R/xml/
+          cp strings.xml $R/values/
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
